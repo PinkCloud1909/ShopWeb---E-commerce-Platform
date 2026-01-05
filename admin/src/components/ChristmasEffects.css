@@ -1,0 +1,130 @@
+.christmas-effects {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+/* Hiệu ứng tuyết rơi */
+.snow-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    animation: fall linear infinite;
+    user-select: none;
+}
+
+@keyframes fall {
+    0% {
+        top: -20px;
+        transform: translateX(0) rotate(0deg);
+    }
+    50% {
+        transform: translateX(20px) rotate(180deg);
+    }
+    100% {
+        top: 100vh;
+        transform: translateX(-20px) rotate(360deg);
+    }
+}
+
+/* Hiệu ứng tuần lộc chạy - GIF Animation */
+.reindeer-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.santa-sleigh-gif {
+    position: absolute;
+    top: 1%; /* Giảm từ 3% xuống 1% để cao lên */
+    right: -400px;
+    animation: flySleigh 25s linear infinite;
+    z-index: 9998;
+}
+
+.santa-sleigh-gif img {
+    width: auto;
+    height: 240px; /* Tăng từ 180px lên 240px */
+    display: block;
+}
+
+@keyframes flySleigh {
+    0% {
+        right: -400px;
+        top: 1%; /* Điều chỉnh từ 3% xuống 1% */
+    }
+    20% {
+        top: 7%; /* Điều chỉnh từ 9% xuống 7% */
+    }
+    40% {
+        top: 0%; /* Điều chỉnh từ 1% xuống 0% */
+    }
+    60% {
+        top: 9%; /* Điều chỉnh từ 11% xuống 9% */
+    }
+    80% {
+        top: 3%; /* Điều chỉnh từ 5% xuống 3% */
+    }
+    100% {
+        right: calc(100% + 400px);
+        top: 1%; /* Điều chỉnh từ 3% xuống 1% */
+    }
+}
+
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+    .santa-sleigh-gif {
+        right: -300px;
+        animation: flySleighMobile 20s linear infinite;
+    }
+    
+    .santa-sleigh-gif img {
+        height: 160px; /* Tăng từ 120px lên 160px cho mobile */
+    }
+    
+    @keyframes flySleighMobile {
+        0% {
+            right: -300px;
+            top: 5%;
+        }
+        20% {
+            top: 10%;
+        }
+        40% {
+            top: 4%;
+        }
+        60% {
+            top: 12%;
+        }
+        80% {
+            top: 6%;
+        }
+        100% {
+            right: calc(100% + 300px);
+            top: 5%;
+        }
+    }
+}
+
+/* Giảm số lượng tuyết trên mobile để tối ưu hiệu suất */
+@media (max-width: 768px) {
+    .snowflake:nth-child(n+30) {
+        display: none;
+    }
+}

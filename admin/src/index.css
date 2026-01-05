@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import './components/ChristmasTheme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Christmas Theme for Admin */
+:root {
+  --christmas-red: #c41e3a;
+  --christmas-green: #165b33;
+  --christmas-gold: #ffd700;
+  --christmas-white: #f8f8f8;
+  --christmas-dark-red: #8b0000;
+  --christmas-light-green: #228b22;
+}
+
+body {
+  background: linear-gradient(135deg, #f8f8f8 0%, #ffe4e4 100%);
+}
+
+* {
+  font-family: Outfit
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+select,input,textarea {
+  border: 2px solid #ffd700;
+  outline-color: #c41e3a;
+  border-radius: 8px;
+  padding: 8px;
+  transition: all 0.3s ease;
+}
+
+select:focus,input:focus,textarea:focus {
+  border-color: #c41e3a;
+  box-shadow: 0 0 15px rgba(196, 30, 58, 0.3);
+}
+
+.active {
+  background: var(--christmas-red) !important;
+  color: white !important;
+  border-color: var(--christmas-gold) !important;
+}
+
+.hidden_scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Christmas chat animations */
+@keyframes fall {
+  0% {
+    top: -20px;
+    transform: translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(10px) rotate(180deg);
+  }
+  100% {
+    top: 100%;
+    transform: translateX(-10px) rotate(360deg);
+  }
+}
